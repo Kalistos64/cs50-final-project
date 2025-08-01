@@ -1,0 +1,646 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- basic instructions -->
+<section class="container text-center my-3">
+    <p class="lead" style="font-size: 1rem;">Click on a category to select slots for your utterance. Hover over a slot to see details. Click on a slot structure to populate it.</p>
+</section>
+
+<div class="container-layout container">
+    <!-- main content row: noun params on left -->
+    <div class="row">
+        <!-- left col for noun and verb params -->
+        <div class="col-md-3" id="parameters-column">
+            <!-- noun params -->
+            <div id="noun-parameters" style="display: none;">
+                <h5>Noun Parameters</h5>
+                <form id="noun-parameters-form">
+                    <!-- determiner type -->
+                    <div class="form-group">
+                        <label>Determiner Type:</label>
+                        <div>
+                            <label><input type="radio" name="determiner_type" value="definite" checked> Definite</label><br>
+                            <label><input type="radio" name="determiner_type" value="indefinite"> Indefinite</label><br>
+                            <label><input type="radio" name="determiner_type" value="definite_indefinite"> Definite + Indefinite</label><br>
+                            <label><input type="radio" name="determiner_type" value="demonstrative"> Demonstrative</label><br>
+                            <label><input type="radio" name="determiner_type" value="definite_demonstrative"> Definite + Demonstrative</label><br>
+                            <label><input type="radio" name="determiner_type" value="possessive"> Possessive</label>
+                            <label><input type="radio" name="determiner_type" value="definite_possessive"> Definite + Possessive</label>
+                            <label><input type="radio" name="determiner_type" value="possessive_demonstrative"> Possessive + Demonstrative</label>
+                            <label><input type="radio" name="determiner_type" value="no_determiner"> No determiner</label>
+                        </div>
+                    </div>
+
+                    <!-- number -->
+                    <div class="form-group">
+                        <label>Number:</label>
+                        <div>
+                            <label><input type="radio" name="noun_number" value="all" checked> All</label><br>
+                            <label><input type="radio" name="noun_number" value="singular_only"> Singular Only</label><br>
+                            <label><input type="radio" name="noun_number" value="plural_only"> Plural Only</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- verb params -->
+            <div id="verb-parameters" style="display: none;">
+                <h5>Verb Parameters</h5>
+                <form id="verb-parameters-form">
+                    <!-- mode selection -->
+                    <div class="form-group">
+                        <label>Mode:</label>
+                        <div>
+                            <label><input type="radio" name="verb_mode" value="default" checked> Default</label><br>
+                            <label><input type="radio" name="verb_mode" value="indicative"> Indicative</label><br>
+                            <label><input type="radio" name="verb_mode" value="subjunctive"> Subjunctive</label><br>
+                            <label><input type="radio" name="verb_mode" value="imperative"> Imperative</label><br>
+                            <label><input type="radio" name="verb_mode" value="imperative_with_pronoun"> Imperative with Pronoun</label>
+                            <label><input type="radio" name="verb_mode" value="infinitive"> Infinitive</label>
+                            <label><input type="radio" name="verb_mode" value="imperative_infinitive"> Imperative + Infinitive</label><br>
+                            <label><input type="radio" name="verb_mode" value="passe_compose"> Passé composé </label>
+                        </div>
+                    </div>
+                     <!-- transitivity selection -->
+                    <div class="form-group">
+                        <label>Transitivity:</label>
+                        <div>
+                            <label><input type="radio" name="transitivity" value="all" checked> All</label><br>
+                            <label><input type="radio" name="transitivity" value="transitive_only"> Transitive Only</label><br>
+                            <label><input type="radio" name="transitivity" value="intransitive_only"> Intransitive Only</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- entities params -->
+            <div id="entities-parameters" style="display: none;">
+                <h5>Entities Parameters</h5>
+                <form id="entities-parameters-form">
+                    <!-- combination option -->
+                    <div class="form-group">
+                        <label>Combination:</label>
+                        <div>
+                            <label><input type="radio" name="combination" value="no_combination" checked> No Combination</label><br>
+                            <label><input type="radio" name="combination" value="combination"> Combination</label>
+                        </div>
+                    </div>
+                     <!-- number -->
+                    <div class="form-group">
+                        <label>Number:</label>
+                        <div>
+                            <label><input type="radio" name="entity_number" value="all" checked> All</label><br>
+                            <label><input type="radio" name="entity_number" value="singular_only"> Singular Only</label><br>
+                            <label><input type="radio" name="entity_number" value="plural_only"> Plural Only</label>
+                        </div>
+                    </div>
+                    <!-- determiner type  -->
+                    <div class="form-group">
+                        <label>Determiner Type:</label>
+                        <div>
+                            <label><input type="radio" name="entity_determiner_type" value="definite" checked> Definite</label><br>
+                            <label><input type="radio" name="entity_determiner_type" value="indefinite"> Indefinite</label><br>
+                            <label><input type="radio" name="entity_determiner_type" value="definite_indefinite"> Definite + indefinite</label><br>
+                            <label><input type="radio" name="entity_determiner_type" value="demonstrative"> Demonstrative</label><br>
+                            <label><input type="radio" name="entity_determiner_type" value="possessive"> Possessive</label>
+                            <label><input type="radio" name="entity_determiner_type" value="definite_demonstrative"> Definite + demonstrative</label><br>
+                            <label><input type="radio" name="entity_determiner_type" value="definite_possessive"> Definite + Possessive</label>
+                            <label><input type="radio" name="entity_determiner_type" value="possessive_demonstrative"> Possessive + Demonstrative</label>
+                            <label><input type="radio" name="entity_determiner_type" value="no_determiner"> No determiner</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- slot categories and slots container -->
+        <div class="col-md-9">
+            <section>
+                <!-- slot categories buttons -->
+                <section class="mb-3 text-center">
+                    <div class="d-flex flex-wrap justify-content-center" style="gap: 0.2rem;">
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleSlots('question_structures')">Question Structures</button>
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleSlots('verbs')">Verbs</button>
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleSlots('nouns')">Nouns</button>
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleSlots('qualifiers')">Qualifiers</button>
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleSlots('entities')">Entities</button>
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleSlots('particles')">Particles</button>
+                        <button class="btn-neutral-outline btn-sm" onclick="toggleCustomSlot()">Custom</button>
+                    </div>
+                </section>
+
+                <div id="filters-container">
+                    <div class="form-group d-inline-block mx-2">
+                        <label for="domain-filter" class="control-label">Filter by Domain:</label>
+                        <select id="domain-filter" class="form-control" onchange="applyFilters()">
+                            <option value="">All Domains</option>
+                        </select>
+                    </div>
+                    <div class="form-group d-inline-block mx-2">
+                        <label for="slot-search" class="control-label">Search Slot Name:</label>
+                        <input type="text" id="slot-search" class="form-control" oninput="applyFilters()" placeholder="Type slot name...">
+                    </div>
+                </div>
+
+                
+                <!-- slot category containers -->
+                <section>
+                    <div id="slots-container" class="slots-container">
+                        <div class="slots-container-title">Slots</div>
+                        <!-- slots will be dynamically added here -->
+                    </div>
+
+                    <!-- custom slot creator -->
+                    <div id="custom-slot-container" class="custom-slot-container" style="display: none;">
+                        <div class="custom-slot-title">Create Custom Slot</div>
+                        <form id="custom-slot-form">
+                            <div class="form-group">
+                                <label for="custom-slot-name" class="control-label">Slot Name (Optional)</label>
+                                <input type="text" id="custom-slot-name" class="form-control" placeholder="defaultname">
+                            </div>
+                            <div id="custom-slot-text-inputs">
+                                <div class="form-group">
+                                    <label for="custom-slot-text-1" class="control-label">Word</label>
+                                    <input type="text" class="form-control custom-text-input" id="custom-slot-text-1">
+                                </div>
+                            </div>
+                            <!-- category selection -->
+                            <div class="form-group">
+                                <label for="custom-slot-category" class="control-label">Category</label>
+                                <select id="custom-slot-category" class="form-control">
+                                    <option value="default" selected>Default</option>
+                                    <option value="nouns">Nouns</option>
+                                    <option value="verbs">Verbs</option>
+                                    <option value="qualifiers">Qualifiers</option>
+                                    <option value="entities">Entities</option>
+                                    <option value="particles">Particles</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="add-custom-text" onclick="addCustomTextInput()">+</button>
+                            <button type="button" class="btn btn-secondary" id="remove-custom-text" onclick="removeCustomTextInput()">-</button>
+                            <button type="button" class="btn btn-primary" onclick="addCustomSlot()">Submit Custom Slot</button>
+                        </form>
+                    </div>
+                </section>
+            </section>
+
+            <!-- slot structure and buttons -->
+            <form id="utterance-form" action="/table" method="POST">
+                <div id="slot-structures-container">
+                    <section class="slot-structure-container active" id="slot-structure-1" onclick="selectSlotStructure(1)">
+                        <div class="utterance-bar" id="utterance-bar-1">
+                            <div class="utterance-bar-title">Slot Structure 1</div>
+                        </div>
+                        <div class="action-buttons">
+                            <!-- reset button -->
+                            <button type="button" class="btn btn-outline-secondary mx-2" onclick="resetUtterance(1)">
+                                <i class="fas fa-undo-alt"></i> Reset
+                            </button>
+
+                            <!-- remove last slot button -->
+                            <button type="button" class="btn btn-outline-danger mx-2" onclick="removeLastSlot(1)">
+                                <i class="fas fa-backspace"></i> Remove Last Slot
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- add new slot structure button -->
+                <button type="button" class="btn btn-outline-primary" id="add-structure" onclick="addNewStructure()">
+                    <i class="fas fa-plus"></i> Add Structure
+                </button>
+
+                <div class="row d-flex align-items-center my-3">
+                    <!-- input for intent -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="intent-input" class="control-label">Intent</label>
+                            <input type="text" id="intent-input" name="intent" class="form-control" placeholder="Enter intent (optional)">
+                        </div>
+                    </div>
+
+                    <!-- input for number of utterances -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="num-utterances" class="control-label">Number of Utterances</label>
+                            <input type="number" id="num-utterances" name="num_utterances" class="form-control" placeholder="Leave empty for no limit">
+                        </div>
+                    </div>
+
+                    <!-- input for register -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="register" class="control-label">Register</label>
+                            <select id="register" name="register" class="form-control">
+                                <option value="neutral">Neutral</option>
+                                <option value="extended" selected>Extended</option>
+                                <option value="with formal">With formal</option>
+                                <option value="with informal">With informal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- input for que tu mode -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="you_to_mode" class="control-label">You to mode</label>
+                            <select id="you_to_mode" name="you_to_mode" class="form-control">
+                                <option value="false" selected>Deactivated</option>
+                                <option value="true">Activated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- generate utterances button -->
+                <div class="text-center my-3">
+                    <button type="button" class="btn btn-success" onclick="generateAllUtterances()">
+                        <i class="fas fa-check-circle"></i> Generate Utterances
+                    </button>
+                </div>
+
+                <input type="hidden" id="slots-input" name="slots" value="" />
+            </form>
+        </div>
+    </div>
+
+    <!-- dedicated hover info box -->
+    <section class="info-container" id="info-container">
+        <div class="info-title">Infos</div>
+        <div id="info-box" class="info-box">
+            <p>Hover over a slot to see details.</p>
+        </div>
+    </section>
+</div>
+
+<script>
+    let currentCategory = ''; // global var to track current category
+    let structureCount = 1; // default to 1 for slot structures
+    const selectedSlotsPerStructure = {1: []}; // init selected slots object
+    let isGroupedByDomain = localStorage.getItem('isGroupedByDomain') === 'true'; // get grouping preference
+
+    const slotInfo = {{ slot_infos | tojson }}; // 
+
+    // populate domain filter dropdown with unique domains from slotInfo
+    function populateDomainFilter() {
+        const domainFilter = document.getElementById('domain-filter');
+        const uniqueDomains = [...new Set(slotInfo
+            .filter(slot => slot.category === currentCategory)
+            .map(slot => slot.domain)
+            .filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b));
+
+        // clear existing options except "All Domains"
+        domainFilter.innerHTML = '<option value="">All Domains</option>';
+        uniqueDomains.forEach(domain => {
+            const option = document.createElement('option');
+            option.value = domain;
+            option.text = domain.charAt(0).toUpperCase() + domain.slice(1);
+            domainFilter.appendChild(option);
+        });
+    }
+
+    // toggle slot categories and display slots accordingly
+    function toggleSlots(categoryId) {
+        currentCategory = categoryId;
+
+        // show or hide specific params based on category
+        document.getElementById('noun-parameters').style.display = categoryId === 'nouns' ? 'block' : 'none';
+        document.getElementById('verb-parameters').style.display = categoryId === 'verbs' ? 'block' : 'none';
+        document.getElementById('entities-parameters').style.display = categoryId === 'entities' ? 'block' : 'none';
+
+        // reset form values for each param section when switching categories
+        document.getElementById('noun-parameters-form').reset();
+        document.getElementById('verb-parameters-form').reset();
+        document.getElementById('entities-parameters-form').reset();
+
+        const filtersContainer = document.getElementById('filters-container');
+        const slotsContainer = document.getElementById('slots-container');
+        const customSlotContainer = document.getElementById('custom-slot-container');
+        const infoContainer = document.getElementById('info-container');
+
+        if (categoryId === 'custom') {
+            // hide regular slots and filters, show custom slot creator
+            filtersContainer.classList.add('hidden');
+            slotsContainer.style.display = 'none';
+            infoContainer.style.display = 'none';
+            customSlotContainer.style.display = 'block';
+        } else {
+            // restore regular slots, filters, and info box visibility
+            filtersContainer.classList.remove('hidden');
+            customSlotContainer.style.display = 'none';
+            slotsContainer.style.display = 'block';
+            infoContainer.style.display = 'block';
+            document.getElementById('domain-filter').value = '';
+
+            applyFilters(); // re-apply filters for selected category
+        }
+
+        populateDomainFilter(); // update domain options based on category
+    }
+
+    // modified applyFilters function to support both views
+    function applyFilters() {
+        const domainFilter = document.getElementById('domain-filter').value;
+        const slotSearch = document.getElementById('slot-search').value.toLowerCase();
+
+        const slotsContainer = document.getElementById('slots-container');
+        slotsContainer.innerHTML = ''; // clear previous slots
+        slotsContainer.appendChild(createSlotsTitle()); // add title
+
+        // filter and sort slots alphabetically by their text
+        const filteredSlots = slotInfo.filter(slot => {
+            if (currentCategory === 'entities') {
+                // only include slots with category 'entities' when 'entities' category is selected
+                return slot.category === 'entities' 
+                    && (domainFilter === '' || slot.domain === domainFilter)
+                    && slot.name.toLowerCase().includes(slotSearch);
+            } else {
+                // include slots matching the selected category
+                return slot.category === currentCategory 
+                    && (domainFilter === '' || slot.domain === domainFilter)
+                    && slot.name.toLowerCase().includes(slotSearch);
+            }
+        }).sort((a, b) => a.name.localeCompare(b.name));
+
+        if (isGroupedByDomain) {
+            // grouped by domain view with alphabetical ordering for domains
+            const slotsByDomain = {};
+            filteredSlots.forEach(slot => {
+                if (!slotsByDomain[slot.domain]) {
+                    slotsByDomain[slot.domain] = [];
+                }
+                slotsByDomain[slot.domain].push(slot);
+            });
+
+            // sort domains alphabetically
+            const sortedDomains = Object.keys(slotsByDomain).sort((a, b) => a.localeCompare(b));
+
+            // render slots grouped by domain in alphabetical order
+            sortedDomains.forEach(domain => {
+                // create domain title
+                const domainTitle = document.createElement('div');
+                domainTitle.className = 'domain-title';
+                domainTitle.innerText = domain.charAt(0).toUpperCase() + domain.slice(1) + ":";
+                slotsContainer.appendChild(domainTitle);
+
+                // create a container for the slots in this domain
+                const domainSlotsContainer = document.createElement('div');
+                domainSlotsContainer.className = 'domain-slots-container';
+
+                // render each slot as a smaller button
+                slotsByDomain[domain].forEach(slot => {
+                    let newSlot = document.createElement('div');
+                    newSlot.className = 'slot-token';
+                    newSlot.innerText = slot.name;
+                    newSlot.onclick = () => addSlotToUtterance({name: slot.name, type: 'standard', category: slot.category});
+                    newSlot.onmouseover = () => showInfo(slot.name, slot.description, slot.words, slot.domain);
+                    domainSlotsContainer.appendChild(newSlot);
+                });
+
+                slotsContainer.appendChild(domainSlotsContainer);
+            });
+        } else {
+            // alphabetical view
+            filteredSlots.forEach(slot => {
+                let newSlot = document.createElement('div');
+                newSlot.className = 'slot-token';
+                newSlot.innerText = slot.name;
+                newSlot.onclick = () => addSlotToUtterance({name: slot.name, type: 'standard', category: slot.category});
+                newSlot.onmouseover = () => showInfo(slot.name, slot.description, slot.words, slot.domain);
+                slotsContainer.appendChild(newSlot);
+            });
+        }
+    }
+
+    function toggleCustomSlot() {
+        document.getElementById('slots-container').style.display = 'none';
+        document.getElementById('custom-slot-container').style.display = 'block';
+        document.getElementById('info-container').style.display = 'none';
+        document.getElementById('filters-container').classList.add('hidden');
+    }
+
+    function createSlotsTitle() {
+        const title = document.createElement('div');
+        title.className = 'slots-container-title';
+        title.innerText = 'Slots';
+        return title;
+    }
+
+    function addCustomTextInput() {
+        const customTextInputs = document.getElementById('custom-slot-text-inputs');
+        const newIndex = customTextInputs.querySelectorAll('.custom-text-input').length + 1;
+
+        const newInputGroup = document.createElement('div');
+        newInputGroup.classList.add('form-group');
+        newInputGroup.innerHTML = `
+            <label for="custom-slot-text-${newIndex}" class="control-label">Word ${newIndex}</label>
+            <input type="text" class="form-control custom-text-input" id="custom-slot-text-${newIndex}">
+        `;
+        customTextInputs.appendChild(newInputGroup);
+    }
+
+    function removeCustomTextInput() {
+        const customTextInputs = document.getElementById('custom-slot-text-inputs');
+        const inputGroups = customTextInputs.querySelectorAll('.form-group');
+
+        if (inputGroups.length > 1) {
+            customTextInputs.removeChild(inputGroups[inputGroups.length - 1]);
+        }
+    }
+
+    function addCustomSlot() {
+        const customSlotName = document.getElementById('custom-slot-name').value || 'defaultname';
+        const customCategory = document.getElementById('custom-slot-category').value || 'default'; // get selected category
+        const customWords = Array.from(document.querySelectorAll('.custom-text-input')).map(input => input.value);
+        
+        addSlotToUtterance({name: customSlotName, type: 'custom', words: customWords, category: customCategory});
+        
+        document.getElementById('custom-slot-form').reset();
+        document.getElementById('custom-slot-text-inputs').innerHTML = `
+            <div class="form-group">
+                <label for="custom-slot-text-1" class="control-label">Word</label>
+                <input type="text" class="form-control custom-text-input" id="custom-slot-text-1">
+            </div>
+        `;
+        
+        toggleCustomSlot();
+        return false;
+    }
+
+    function addSlotToUtterance(slotObject) {
+        // init params based on specific categories
+        if (slotObject.category === 'nouns') {
+            const determinerType = document.querySelector('input[name="determiner_type"]:checked')?.value || 'all';
+            const nounNumber = document.querySelector('input[name="noun_number"]:checked')?.value || 'all';
+
+            slotObject.parameters = JSON.stringify({
+                determiner_type: determinerType,
+                number: nounNumber
+            });
+        } else if (slotObject.category === 'verbs') {
+            const verbMode = document.querySelector('input[name="verb_mode"]:checked')?.value || 'default';
+            const transitivity = document.querySelector('input[name="transitivity"]:checked')?.value || 'all';
+
+            slotObject.parameters = JSON.stringify({
+                mode: verbMode,
+                transitivity: transitivity
+            });
+        } else if (slotObject.category === 'entities') {
+            // for 'entities' category specifically
+            const combination = document.querySelector('input[name="combination"]:checked')?.value || 'no_combination';
+            const entityNumber = document.querySelector('input[name="entity_number"]:checked')?.value || 'all';
+            const entityDeterminerType = document.querySelector('input[name="entity_determiner_type"]:checked')?.value || 'definite';
+
+            slotObject.parameters = JSON.stringify({
+                combination: combination,
+                number: entityNumber,
+                determiner_type: entityDeterminerType 
+            });
+        } else if (slotObject.category === 'default') {
+            // if category is 'default', no additional params needed
+            
+        }
+
+        // ensure the selected slots array exists for current structure
+        if (!selectedSlotsPerStructure[currentStructureId]) {
+            selectedSlotsPerStructure[currentStructureId] = [];
+        }
+
+        // add the slotObject to selected slots of current structure
+        selectedSlotsPerStructure[currentStructureId].push(slotObject);
+        updateUtteranceBar(currentStructureId);
+    }
+
+    function updateUtteranceBar(structureId) {
+        const utteranceBar = document.getElementById(`utterance-bar-${structureId}`);
+        utteranceBar.innerHTML = ''; 
+
+        const title = document.createElement('div');
+        title.className = 'utterance-bar-title';
+        title.innerText = `Slot Structure ${structureId}`;
+        utteranceBar.appendChild(title);
+
+        const slotsContent = document.createElement('div');
+        slotsContent.className = 'slot-content';
+
+        if (selectedSlotsPerStructure[structureId].length > 0) {
+            selectedSlotsPerStructure[structureId].forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = 'utterance-slot-token';
+                slotElement.innerText = slot.name;
+                slotsContent.appendChild(slotElement);
+            });
+        }
+
+        utteranceBar.appendChild(slotsContent);
+    }
+
+    function resetUtterance(structureId) {
+        selectedSlotsPerStructure[structureId] = [];
+        updateUtteranceBar(structureId);
+    }
+
+    function removeLastSlot(structureId) {
+        if (selectedSlotsPerStructure[structureId] && selectedSlotsPerStructure[structureId].length > 0) {
+            selectedSlotsPerStructure[structureId].pop();
+            updateUtteranceBar(structureId);
+        }
+    }
+
+    function selectSlotStructure(structureId) {
+        const allStructures = document.querySelectorAll('.slot-structure-container');
+        allStructures.forEach(structure => structure.classList.remove('active'));
+
+        const selectedStructure = document.getElementById(`slot-structure-${structureId}`);
+        selectedStructure.classList.add('active');
+
+        currentStructureId = structureId;
+    }
+
+    function addNewStructure() {
+        structureCount++;
+        const container = document.getElementById('slot-structures-container');
+
+        const newStructure = document.createElement('section');
+        newStructure.classList.add('slot-structure-container');
+        newStructure.setAttribute('id', `slot-structure-${structureCount}`);
+        newStructure.setAttribute('onclick', `selectSlotStructure(${structureCount})`);
+
+        newStructure.innerHTML = `
+            <div class="utterance-bar" id="utterance-bar-${structureCount}">
+                <div class="utterance-bar-title">Slot Structure ${structureCount}</div>
+            </div>
+            <div class="action-buttons">
+                <button type="button" class="btn btn-outline-secondary mx-2" onclick="resetUtterance(${structureCount})">
+                    <i class="fas fa-undo-alt"></i> Reset
+                </button>
+                <button type="button" class="btn btn-outline-danger mx-2" onclick="removeLastSlot(${structureCount})">
+                    <i class="fas fa-backspace"></i> Remove Last Slot
+                </button>
+                <button type="button" class="btn btn-outline-danger mx-2" onclick="removeSlotStructure(${structureCount})">
+                    <i class="fas fa-times"></i> Remove Structure
+                </button>
+            </div>
+        `;
+
+        container.appendChild(newStructure);
+        selectedSlotsPerStructure[structureCount] = [];
+    }
+
+    function removeSlotStructure(structureId) {
+        if (structureId === 1) {
+            alert("You cannot remove Slot Structure 1.");
+            return;
+        }
+        const structureElement = document.getElementById(`slot-structure-${structureId}`);
+        structureElement.remove();
+        delete selectedSlotsPerStructure[structureId];
+
+        if (Object.keys(selectedSlotsPerStructure).length === 0) {
+            structureCount = 1;
+            selectedSlotsPerStructure = {1: []};
+        }
+        selectSlotStructure(1);
+    }
+
+    function generateAllUtterances() {
+        const slotsInput = document.getElementById('slots-input');
+        const slotStructures = [];
+
+        for (let i = 1; i <= structureCount; i++) {
+            if (selectedSlotsPerStructure[i] && selectedSlotsPerStructure[i].length > 0) {
+                slotStructures.push(selectedSlotsPerStructure[i]);
+            }
+        }
+
+        if (slotStructures.length === 0) {
+            alert("No slots selected! Please select at least one slot before generating utterances.");
+            return;
+        }
+
+        slotsInput.value = JSON.stringify(slotStructures);
+        console.log("Final input value:", slotsInput.value);
+        document.getElementById('utterance-form').submit();
+    }
+
+    function showInfo(name, description, words, domain) {
+        const infoBox = document.getElementById('info-box');
+        const wordList = words.map(word => `<li>${word}</li>`).join('');
+
+        infoBox.innerHTML = `
+            <strong>Name of the slot:</strong> ${name}<br>
+            <strong>Domain:</strong> ${domain}<br>
+            <strong>Description:</strong> ${description}<br>
+            <strong>Words:</strong> 
+            <ul>${wordList}</ul>
+        `;
+    }
+
+    // ensure structure 1 is selected by default on page load
+    document.addEventListener("DOMContentLoaded", () => {
+        selectSlotStructure(1);
+    });
+</script>
+
+{% endblock %}

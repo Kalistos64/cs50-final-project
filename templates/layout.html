@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melville</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- compact navbar with title -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark p-2 shadow-sm">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}" style="font-size: 1.1rem; font-weight: 600; padding-left: 10px;">
+            <img src="{{ url_for('static', filename='images/whaleimproved.png') }}" alt="Whale Icon" class="whale-icon" style="width: 20px; height: 20px; margin-right: 12px; margin-bottom: 4px;">
+            Melville - Annotated Utterance Generator for Machine Learning applications
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">
+                        <i class="fas fa-plus-circle mr-1"></i>Create
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'all_utterances' %}active{% endif %}" href="{{ url_for('all_utterances') }}">
+                        <i class="fas fa-list mr-1"></i>View All
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="parametersDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-cogs mr-1"></i>Params
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="parametersDropdown">
+                        <a class="dropdown-item" href="#" onclick="toggleViewMode()">
+                            <i class="fas fa-exchange-alt mr-1"></i>Switch Slots View
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-toggle="modal" data-target="#howToUseModal">
+                        <i class="fas fa-question-circle mr-1"></i>How to Use
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- main content -->
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- how to use modal -->
+    <div class="modal fade" id="howToUseModal" tabindex="-1" aria-labelledby="howToUseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="howToUseModalLabel">How to Use</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body overflow-auto" style="max-height: 80vh;">        
+                <div class="modal-body">
+                    <h5>How to Use</h5>
+                    <p>
+                        This tool generates all possible grammatically correct utterances in French based on an intent, using token assemblage, and annotates them. 
+                        The software automatically applies necessary grammatical changes.
+                        These utterances help train a model to recognize user intentions with high precision.
+                    </p>
+                
+                    <h6>Step 1: Define Your Intent</h6>
+                    <p>
+                        What user intent are you trying to generate variations for?
+                        <br><strong>Example intent:</strong> Starting an app on my smart TV.
+                    </p>
+                    <p>
+                        Find at least one example of how a user might express this intent.<br>
+                        <strong>Example:</strong> <em>"Je veux que tu lances Netflix"</em> (en: "I want you to start Netflix").
+                    </p>
+                
+                    <h6>Step 2: Choose Your Tokens</h6>
+                    <p>
+                        At the top of the page, you'll find seven categories of words. Click on a category to explore available tokens.
+                        Hover over a token to see the words it contains. Click a token to add it to your utterance structure.
+                    </p>
+                
+                    <h6>Understanding Token Categories:</h6>
+                    <ul>
+                        <li><strong>Question Structures:</strong> Define the type of question. <br>
+                            <em>Examples:</em> 
+                            <ul>
+                                <li><strong>Order</strong> → "I want you to start Netflix"</li>
+                                <li><strong>How-to</strong> → "How to fix a drawer?"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Verbs, Nouns, Qualifiers, Entities, Particles:</strong> Select tokens in the natural order they appear in your example sentence.</li>
+                        <li><strong>Entities:</strong> Large sets of words representing the same concept. <br>
+                            <em>Example:</em> "Sports" → (football, rugby, basketball...).
+                        </li>
+                        <li><strong>Custom:</strong> Create custom slots and define their category. <br>
+                            <em>Note:</em> Only default, nouns and particles are currently fully supported without issues.
+                        </li>
+                    </ul>
+                
+                    <h6>Example Token Selection:</h6>
+                    <p>
+                        Click on:
+                        <ul>
+                            <li><strong>Question Structures</strong> → Order</li>
+                            <li><strong>Verbs</strong> → Activermode</li>
+                            <li><strong>Nouns</strong> → Minuteur (click on "Indefinite" in the Determiner Type category of the parameters panel on the left)</li>
+                            <li><strong>Entities</strong> → Timerduration</li>
+                        </ul>
+                        If you experience latencies due to the hosting platform, set the number of utterances to 200.
+                        <br>
+                        This selection will generate all possible ways to start a timer of a certain duration in French!
+                    </p>
+                    
+                
+                    <h6>Step 3 (Optional): Additional Parameters</h6>
+                    <p>
+                        Customize your utterance generation:
+                    </p>
+                    <ul>
+                        <li><strong>Intent Name:</strong> Assign a label to your intent.</li>
+                        <li><strong>Number of Utterances:</strong> Specify the number of variations you want.</li>
+                        <li><strong>Language Register:</strong> Choose the formality level (neutral, extended, etc.).</li>
+                        <li><strong>You-to Mode:</strong> TBD
+                            <br> <em>Example:</em> "I want to start a show" vs. "I want you to start a show."
+                        </li>
+                    </ul>
+                    <p><strong>Finally, click "Generate Utterances"!</strong></p>
+                
+                    <h6>Other Parameters</h6>
+                    <p>
+                        Advanced customization options include:
+                    </p>
+                    <ul>
+                        <li><strong>Verbs:</strong> Modify tense, mode, or transitivity.</li>
+                        <li><strong>Nouns:</strong> Adjust determiners and singular/plural forms.</li>
+                        <li><strong>Entities:</strong> Configure additional entity-specific parameters.</li>
+                    </ul>
+                
+                    <h6>Managing Your Utterances (CRUD Operations)</h6>
+                    <p>
+                        Once utterances are generated, you can:
+                    </p>
+                    <ul>
+                        <li>Filter and delete unwanted utterances.</li>
+                        <li>Add politeness markers.</li>
+                        <li>Submit final utterances to the main database.</li>
+                        <li>Download your dataset in JSON or Excel format.</li>
+                    </ul>
+                    <p><strong>Bonus:</strong> All generated utterances are fully annotated!</p>
+                
+                    <h6>Important Notes</h6>
+                    <p>
+                        At this time, you cannot manually add new slots. Utterances can only be created using available tokens.
+                    </p>
+
+                    <h6>Examples of Possible Structures</h6>
+                    <p>
+                        This tool allows you to generate utterances for various types of requests, including:
+                    </p>
+                    <ul>
+                        <li>Starting and stopping timers</li>
+                        <li>Adjusting brightness</li>
+                        <li>Activating and deactivating Do Not Disturb mode</li>
+                        <li>Handling multimodal requests, such as:</li>
+                        <ul>
+                            <li>Asking what something is</li>
+                            <li>Starting music</li>
+                            <li>Writing a short text (various types)</li>
+                            <li>Starting a recording</li>
+                            <li>Providing information about something</li>
+                        </ul>
+                    </ul>
+                    <p>...and more!</p>
+                </div>                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        let isGroupedByDomain = localStorage.getItem('isGroupedByDomain') === 'true';
+        function toggleViewMode() {
+            isGroupedByDomain = !isGroupedByDomain;
+            localStorage.setItem('isGroupedByDomain', isGroupedByDomain);
+            if (typeof applyFilters === 'function') {
+                applyFilters();
+            }
+        }
+    </script>
+</body>
+</html>

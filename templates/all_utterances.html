@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="container text-center my-3">
+    <h2>All Utterances</h2>
+
+    <!-- filter+download+delete buttons-->
+    <div class="d-flex justify-content-center mb-3">
+        <form action="/delete/all_utterances/all" method="POST" style="margin-right: 10px;">
+            <button type="submit" class="btn btn-danger btn-icon"><i class="fas fa-trash-alt"></i> Delete All Utterances</button>
+        </form>
+
+        <form id="delete-selected-form" action="/delete/all_utterances/selected" method="POST" onsubmit="prepareSelectedUtterances()">
+            <input type="hidden" name="utterance_ids" id="utterance_ids">
+            <button type="submit" class="btn btn-warning btn-icon"><i class="fas fa-check-square"></i> Delete Selected</button>
+        </form>        
+    </div>
+
+    <!-- download -->
+    <div class="mb-3 d-flex justify-content-center align-items-center">
+        <div class="btn-group me-3" role="group" aria-label="Download Format">
+            <button id="download-excel" class="btn btn-outline-success" onclick="downloadUtterances('excel')">
+                <i class="fas fa-file-excel"></i> Excel
+            </button>
+            <button id="download-json" class="btn btn-outline-info" onclick="downloadUtterances('json')">
+                <i class="fas fa-file-code"></i> JSON
+            </button>
+        </div>
+    </div>
+
+    <!--  regex filter -->
+    <div class="row mb-3">
+        <div class="col-md-6 offset-md-3">
+            <form action="/filter_by_regex/all_utterances" method="POST" class="form-group">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="regex_pattern" placeholder="Enter regex to filter utterances" required>
+                    <button type="submit" class="btn btn-secondary">Filter by Regex</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- all utterances -->
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        <div class="form-check mb-2">
+                            <input type="checkbox" class="form-check-input" id="select-all" onclick="toggleSelectAll(this)">
+                            <label class="form-check-label" for="select-all">Select All</label>
+                        </div>
+                        <div style="font-size: 0.85em; color: #555;">
+                            <span>Selected:</span>
+                            <span id="selected-count" style="font-weight: bold;">0</span> / {{ uttcount }}
+                        </div>
+                    </th>
+                    <th>ID</th>
+                    <th>Utterance</th>
+                    <th>Intent</th>
+                    <th>Slotted Words</th>
+                    <th>Language</th>
+                    <th>Creation Time</th>
+                    <th>Last Edited</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for utt in utterances %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="utterance_ids" value="{{ utt.id }}" class="select-checkbox" onclick="updateSelectedCount()">
+                    </td>
+                    <td>{{ utt.id }}</td>
+                    <td>{{ utt.utterance }}</td>
+                    <td>{{ utt.intent or 'No intent' }}</td>
+                    <td>{{ utt.slotted_words }}</td>
+                    <td>{{ utt.language }}</td>
+                    <td>{{ utt.creation }}</td>
+                    <td>{{ utt.last_edited }}</td>
+                    <td>
+                        <form action="/delete/all_utterances/single/{{ utt.id }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger btn-sm btn-icon"><i class="fas fa-trash-alt"></i></button>
+                        </form>                        
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- javascript -->
+<script>
+    function toggleSelectAll(selectAllCheckbox) {
+        const checkboxes = document.querySelectorAll('.select-checkbox');
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = selectAllCheckbox.checked;
+            checkbox.closest('tr').classList.toggle('selected', selectAllCheckbox.checked);
+        });
+        updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+        const checkboxes = document.querySelectorAll('.select-checkbox');
+        const selectedCount = Array.from(checkboxes).filter(checkbox => checkbox.checked).length;
+        document.getElementById('selected-count').textContent = selectedCount;
+    }
+
+    function prepareSelectedUtterances() {
+        const selectedIds = Array.from(document.querySelectorAll('.select-checkbox:checked'))
+            .map(checkbox => checkbox.value)
+            .join(',');
+
+        document.getElementById('utterance_ids').value = selectedIds;
+    }
+
+    function downloadUtterances(format) {
+        const url = format === "excel" ? "/download_excel/all_utterances" : "/download_json/all_utterances";
+        window.location.href = url;
+    }
+</script>
+{% endblock %}

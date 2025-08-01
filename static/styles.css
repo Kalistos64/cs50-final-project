@@ -1,0 +1,270 @@
+body {
+    font-size: 0.9rem;
+}
+
+.header {
+    background-color: #343a40;
+    color: white;
+    font-size: 1rem;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    background-image: url('/static/images/whale.webp');
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 40px 40px;
+    padding-left: 60px;
+}
+
+.nav-link {
+    padding: 5px 8px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+}
+
+.nav-link.active, .nav-link:hover {
+    font-weight: bold;
+    color: #ffffff !important;
+    background-color: #6c757d;
+}
+
+.navbar, .navbar-nav {
+    padding: 10px 15px;
+    margin-left: auto;
+}
+
+.slot-token {
+    display: inline-block;
+    padding: 4px 8px;
+    margin: 5px;
+    font-size: 0.85rem;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.slot-token:hover {
+    background-color: #e9ecef;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.slots-container {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    margin-top: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    position: relative;
+}
+
+.slots-container-title {
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    background-color: white;
+    padding: 0 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #888;
+}
+
+.domain-title {
+    font-weight: bold;
+    margin-top: 8px;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.btn {
+    margin: 8px 5px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+.btn-neutral-outline {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+.form-control {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 8px;
+    font-size: 0.9rem;
+    background-color: #fff;
+    width: 100%;
+}
+
+label[for="intent-input"], .form-group label {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.container-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    grid-gap: 20px;
+}
+
+.slot-structure-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin: 5px 0 20px;
+}
+
+.slot-structure-container.active {
+    border: 2px solid black;
+    padding: 5px;
+}
+
+.info-container {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    min-height: 150px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.info-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.info-box {
+    padding: 10px;
+    line-height: 1.5;
+}
+
+.utterance-bar {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    min-height: 50px;
+    background-color: #f9f9f9;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    max-width: 100%;
+}
+
+.utterance-bar-title {
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    background-color: white;
+    padding: 0 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #888;
+}
+
+.utterance-slot-token {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.custom-slot-container {
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    padding: 5px;
+    border-radius: 5px;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.custom-slot-title {
+    font-weight: bold;
+    color: #495057;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.action-buttons button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fa;
+    z-index: 1;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.table tbody tr.selected {
+    background-color: #e9f5ff;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-icon i {
+    margin-right: 5px;
+}
+
+.table th {
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-neutral-outline {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+    margin: 0.1rem;
+}
+
+.d-flex {
+    flex-wrap: nowrap;
+}
+
+.whale-icon {
+    transform: scale(3);
+    transform-origin: center;
+} 
